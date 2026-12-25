@@ -46,6 +46,8 @@ push to `main`. the github action (`.github/workflows/deploy.yml`) builds and pu
 
 2. write the piece underneath in markdown. a line starting with `>` sets a quote off on its own,
    `<mark>…</mark>` underlines a sentence, and plain html (figures, inline svg) passes straight through.
+   `<cite>…</cite>` inside a quote adds a small line saying who said it. pieces with three or more
+   `## headings` get a clickable section list down the left side (`src/toc.js`).
 3. push. the piece gets its own page at `/writing/<short-name>/` and shows up on the writing page
    (`/writing/`), newest first. delete the file to take it down.
 

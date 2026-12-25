@@ -111,7 +111,38 @@ function bar(current) {
       </div>`
 }
 
+// gives each `## heading` an id so it can be linked to, and collects them
+function renderBody(md) {
+  const sections = []
+  const html = marked.parse(md).replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => {
+    const base = inner.replace(/<[^>]+>|&[^;\s]+;/g, '').toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section'
+    let id = base
+    for (let n = 2; sections.some((s) => s.id === id); n++) id = `${base}-${n}`
+    sections.push({ id, label: inner })
+    return `<h2 id="${id}">${inner}</h2>`
+  })
+  return { html, sections }
+}
+
+// the section list on the left. only for pieces long enough to have three or
+// more headings; src/toc.js fills the line in as you read.
+function toc(sections) {
+  if (sections.length < 3) return ''
+  const items = [{ id: 'top', label: 'Introduction' }, ...sections]
+    .map((s) => `          <li><a href="#${s.id}"><span>${s.label}</span></a></li>`).join('\n')
+  return `
+      <nav class="toc" aria-label="sections">
+        <div class="toc-line"></div>
+        <ol>
+${items}
+        </ol>
+      </nav>
+`
+}
+
 function postPage(post) {
+  const { html, sections } = renderBody(post.body)
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -120,14 +151,14 @@ ${head({ title: post.titlePlain, description: post.description, url: `${SITE}/wr
   <body>
     <div class="wrap post">
 ${bar('true')}
-
+${toc(sections)}
       <article>
         <header>
           <h1>${post.titleHtml}</h1>
           <p class="post-meta"><time datetime="${esc(post.date)}">${esc(prettyDate(post.date))}</time></p>
         </header>
         <div class="prose">
-${marked.parse(post.body)}        </div>
+${html}        </div>
       </article>
 
       <footer>
