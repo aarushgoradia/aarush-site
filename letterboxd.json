@@ -1,11 +1,11 @@
 {
-  "title": "Come and See",
-  "year": "1985",
-  "rating": 5,
-  "liked": true,
+  "title": "Hiroshima Mon Amour",
+  "year": "1959",
+  "rating": 4.5,
+  "liked": false,
   "rewatch": false,
-  "watched": "2026-12-30",
-  "link": "https://letterboxd.com/aarushgoradia/film/come-and-see/",
-  "poster": "/letterboxd/last-watched.jpg?v=mybv5z2i",
-  "fetched": "2026-12-31T17:54:44.249Z"
+  "watched": "2027-01-01",
+  "link": "https://letterboxd.com/aarushgoradia/film/hiroshima-mon-amour/",
+  "poster": "/letterboxd/last-watched.jpg?v=mydb9srk",
+  "fetched": "2027-01-01T18:13:22.706Z"
 }
